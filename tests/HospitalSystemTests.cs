@@ -128,7 +128,7 @@ public static class HospitalSystemTests
                 Specialization = "Dermatologist",
                 DepartmentId = createdDept.DepartmentId,
                 Phone = "555-0290",
-                Email = "m.sterling@oakridge-demo.org",
+                Email = "m.sterling@selihom-demo.org",
                 ScheduleDays = "Mon-Fri 09:00-17:00",
                 Status = "Active"
             });
@@ -166,7 +166,7 @@ public static class HospitalSystemTests
                 BloodGroup = "O+",
                 Phone = "555-0888",
                 Email = "jordan.m@example.test",
-                Address = "90 Oak Street, Oakridge",
+                Address = "90 Oak Street, Selihom",
                 EmergencyContact = "Alex Mercer (555-0889)"
             });
             Check("Patient created & searchable", () =>
@@ -181,7 +181,7 @@ public static class HospitalSystemTests
                 BloodGroup = "O+",
                 Phone = "555-0887",
                 Email = "jordan.m@example.test",
-                Address = "92 Oak Street, Oakridge",
+                Address = "92 Oak Street, Selihom",
                 EmergencyContact = "Alex Mercer (555-0889)"
             });
             Check("Patient updated", () => updatedPatient.FullName == "Jordan A. Mercer");
@@ -313,7 +313,7 @@ public static class HospitalSystemTests
             var homeRes = await client.GetAsync("/");
             string homeHtml = await homeRes.Content.ReadAsStringAsync();
             Check("HTTP GET / serves Web UI HTML", () =>
-                homeRes.StatusCode == HttpStatusCode.OK && homeHtml.Contains("Oakridge General Hospital"));
+                homeRes.StatusCode == HttpStatusCode.OK && homeHtml.Contains("Selihom General Hospital"));
 
             var unauthRes = await client.GetAsync("/api/patients");
             Check("HTTP GET /api/patients requires authentication (401)", () =>

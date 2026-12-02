@@ -1,6 +1,6 @@
 # Hospital Management System — Project Report
 
-**Project Title:** Oakridge General Hospital — Hospital Management System (HMS)  
+**Project Title:** Selihom General Hospital — Hospital Management System (HMS)  
 **Technology Stack:** C# (.NET 10), HTML5 / CSS3 / JavaScript, Embedded HTTP REST Server (`HttpListener`), SQLite (`hospital.db`), SQL Server T-SQL Migration Script  
 **Development Environment:** Visual Studio Code  
 
@@ -12,7 +12,7 @@
 
 Hospitals coordinate high volumes of interdependent daily records across reception desks, clinical departments, physicians, inpatient wards, and billing offices. Paper-based registers and disconnected spreadsheets introduce duplicate entries, slow patient lookup, scheduling conflicts (double-booked doctors), lost discharge notes, and manual billing balance errors.
 
-The **Oakridge General Hospital Management System (HMS)** replaces manual paper record-keeping with a centralized, easy-to-navigate computerized application backed by a normalized relational database.
+The **Selihom General Hospital Management System (HMS)** replaces manual paper record-keeping with a centralized, easy-to-navigate computerized application backed by a normalized relational database.
 
 ---
 

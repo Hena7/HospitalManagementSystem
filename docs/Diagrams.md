@@ -26,7 +26,7 @@ flowchart LR
     Recep([Receptionist])
     Clerk([Billing Clerk])
 
-    subgraph HMS["Hospital Management System (Oakridge HMS)"]
+    subgraph HMS["Hospital Management System (Selihom HMS)"]
         UC1["UC1: Authenticate / Sign In & Sign Out"]
         UC2["UC2: Register, Search, Update & Delete Patients"]
         UC3["UC3: Manage Doctors & Schedules"]

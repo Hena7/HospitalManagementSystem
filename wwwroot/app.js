@@ -904,7 +904,7 @@
           </div>
           <div class="form-group">
             <label for="dEmail">Email Address <span class="req">*</span></label>
-            <input id="dEmail" name="email" type="email" value="${esc(doctor?.email || "")}" placeholder="doctor@oakridge-demo.org" required />
+            <input id="dEmail" name="email" type="email" value="${esc(doctor?.email || "")}" placeholder="doctor@selihom-demo.org" required />
             <span class="field-error" data-error-for="email"></span>
           </div>
           <div class="form-group">

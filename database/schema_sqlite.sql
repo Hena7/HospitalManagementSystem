@@ -149,29 +149,29 @@ INSERT OR IGNORE INTO departments (department_id, department_code, name, locatio
 -- Seed Doctors
 -- ============================================================================
 INSERT OR IGNORE INTO doctors (doctor_id, doctor_code, full_name, specialization, department_id, phone, email, schedule_days, status) VALUES
-(1, 'DOC-1001', 'Dr. Clara Bennett',  'Pediatrician',            1, '555-0201', 'c.bennett@oakridge-demo.org', 'Mon-Fri 08:30-16:30', 'Active'),
-(2, 'DOC-1002', 'Dr. Liam Foster',    'Pediatric Pulmonologist', 1, '555-0202', 'l.foster@oakridge-demo.org',  'Tue-Sat 09:00-17:00', 'Active'),
-(3, 'DOC-1003', 'Dr. Marcus Vance',   'General Surgeon',         2, '555-0203', 'm.vance@oakridge-demo.org',   'Mon-Fri 07:30-15:30', 'Active'),
-(4, 'DOC-1004', 'Dr. Priya Nair',     'Clinical Pathologist',    3, '555-0204', 'p.nair@oakridge-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
-(5, 'DOC-1005', 'Dr. David Thorne',   'Cardiologist',            4, '555-0205', 'd.thorne@oakridge-demo.org',  'Mon-Thu 09:00-17:30', 'Active'),
-(6, 'DOC-1006', 'Dr. Elena Morales',  'Emergency Physician',     5, '555-0206', 'e.morales@oakridge-demo.org', 'Rotating 12h Shifts', 'Active'),
-(7, 'DOC-1007', 'Dr. Kevin Osei',     'Diagnostic Radiologist',  6, '555-0207', 'k.osei@oakridge-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
-(8, 'DOC-1008', 'Dr. Sophia Lind',    'Orthopedic Surgeon',      2, '555-0208', 's.lind@oakridge-demo.org',    'Wed-Sun 08:30-16:30', 'On Leave');
+(1, 'DOC-1001', 'Dr. Clara Bennett',  'Pediatrician',            1, '555-0201', 'c.bennett@selihom-demo.org', 'Mon-Fri 08:30-16:30', 'Active'),
+(2, 'DOC-1002', 'Dr. Liam Foster',    'Pediatric Pulmonologist', 1, '555-0202', 'l.foster@selihom-demo.org',  'Tue-Sat 09:00-17:00', 'Active'),
+(3, 'DOC-1003', 'Dr. Marcus Vance',   'General Surgeon',         2, '555-0203', 'm.vance@selihom-demo.org',   'Mon-Fri 07:30-15:30', 'Active'),
+(4, 'DOC-1004', 'Dr. Priya Nair',     'Clinical Pathologist',    3, '555-0204', 'p.nair@selihom-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
+(5, 'DOC-1005', 'Dr. David Thorne',   'Cardiologist',            4, '555-0205', 'd.thorne@selihom-demo.org',  'Mon-Thu 09:00-17:30', 'Active'),
+(6, 'DOC-1006', 'Dr. Elena Morales',  'Emergency Physician',     5, '555-0206', 'e.morales@selihom-demo.org', 'Rotating 12h Shifts', 'Active'),
+(7, 'DOC-1007', 'Dr. Kevin Osei',     'Diagnostic Radiologist',  6, '555-0207', 'k.osei@selihom-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
+(8, 'DOC-1008', 'Dr. Sophia Lind',    'Orthopedic Surgeon',      2, '555-0208', 's.lind@selihom-demo.org',    'Wed-Sun 08:30-16:30', 'On Leave');
 
 -- ============================================================================
 -- Seed Patients (Fictional Sample Records Only)
 -- ============================================================================
 INSERT OR IGNORE INTO patients (patient_id, patient_code, full_name, date_of_birth, gender, blood_group, phone, email, address, emergency_contact) VALUES
-(1,  'PAT-1001', 'Oliver Carter',    '1988-04-12', 'Male',   'O+',  '555-0301', 'oliver.carter@example.test',  '142 Maple Street, Oakridge',     'Grace Carter (555-0401)'),
-(2,  'PAT-1002', 'Maya Lin',         '1995-09-23', 'Female', 'A+',  '555-0302', 'maya.lin@example.test',       '78 Cedar Avenue, Oakridge',      'Daniel Lin (555-0402)'),
-(3,  'PAT-1003', 'Noah Alvarez',     '2018-02-14', 'Male',   'B+',  '555-0303', 'alvarez.family@example.test', '210 Birch Lane, Oakridge',       'Sofia Alvarez (555-0403)'),
-(4,  'PAT-1004', 'Amara Mensah',     '1974-11-05', 'Female', 'AB+', '555-0304', 'amara.mensah@example.test',   '19 Elm Court, Oakridge',         'Kwame Mensah (555-0404)'),
-(5,  'PAT-1005', 'Ethan Kowalski',   '1963-06-30', 'Male',   'A-',  '555-0305', 'ethan.k@example.test',        '505 Pinecrest Blvd, Oakridge',   'Marta Kowalski (555-0405)'),
-(6,  'PAT-1006', 'Chloe Beaumont',   '2014-07-19', 'Female', 'O-',  '555-0306', 'beaumont.home@example.test',  '88 Willow Way, Oakridge',        'Luc Beaumont (555-0406)'),
-(7,  'PAT-1007', 'Tariq Hassan',     '1991-01-28', 'Male',   'B-',  '555-0307', 'tariq.hassan@example.test',   '331 Sycamore Rd, Oakridge',      'Layla Hassan (555-0407)'),
-(8,  'PAT-1008', 'Hannah OConnor',   '1982-12-09', 'Female', 'O+',  '555-0308', 'hannah.oc@example.test',      '64 Riverbend Dr, Oakridge',      'Sean OConnor (555-0408)'),
-(9,  'PAT-1009', 'Lucas Takahashi',  '2003-03-17', 'Male',   'AB-', '555-0309', 'lucas.t@example.test',        '912 Summit Terrace, Oakridge',   'Kenji Takahashi (555-0409)'),
-(10, 'PAT-1010', 'Zara Al-Mansoor',  '1979-08-03', 'Female', 'A+',  '555-0310', 'zara.m@example.test',         '47 Meadowbrook Pl, Oakridge',    'Omar Al-Mansoor (555-0410)');
+(1,  'PAT-1001', 'Oliver Carter',    '1988-04-12', 'Male',   'O+',  '555-0301', 'oliver.carter@example.test',  '142 Maple Street, Selihom',     'Grace Carter (555-0401)'),
+(2,  'PAT-1002', 'Maya Lin',         '1995-09-23', 'Female', 'A+',  '555-0302', 'maya.lin@example.test',       '78 Cedar Avenue, Selihom',      'Daniel Lin (555-0402)'),
+(3,  'PAT-1003', 'Noah Alvarez',     '2018-02-14', 'Male',   'B+',  '555-0303', 'alvarez.family@example.test', '210 Birch Lane, Selihom',       'Sofia Alvarez (555-0403)'),
+(4,  'PAT-1004', 'Amara Mensah',     '1974-11-05', 'Female', 'AB+', '555-0304', 'amara.mensah@example.test',   '19 Elm Court, Selihom',         'Kwame Mensah (555-0404)'),
+(5,  'PAT-1005', 'Ethan Kowalski',   '1963-06-30', 'Male',   'A-',  '555-0305', 'ethan.k@example.test',        '505 Pinecrest Blvd, Selihom',   'Marta Kowalski (555-0405)'),
+(6,  'PAT-1006', 'Chloe Beaumont',   '2014-07-19', 'Female', 'O-',  '555-0306', 'beaumont.home@example.test',  '88 Willow Way, Selihom',        'Luc Beaumont (555-0406)'),
+(7,  'PAT-1007', 'Tariq Hassan',     '1991-01-28', 'Male',   'B-',  '555-0307', 'tariq.hassan@example.test',   '331 Sycamore Rd, Selihom',      'Layla Hassan (555-0407)'),
+(8,  'PAT-1008', 'Hannah OConnor',   '1982-12-09', 'Female', 'O+',  '555-0308', 'hannah.oc@example.test',      '64 Riverbend Dr, Selihom',      'Sean OConnor (555-0408)'),
+(9,  'PAT-1009', 'Lucas Takahashi',  '2003-03-17', 'Male',   'AB-', '555-0309', 'lucas.t@example.test',        '912 Summit Terrace, Selihom',   'Kenji Takahashi (555-0409)'),
+(10, 'PAT-1010', 'Zara Al-Mansoor',  '1979-08-03', 'Female', 'A+',  '555-0310', 'zara.m@example.test',         '47 Meadowbrook Pl, Selihom',    'Omar Al-Mansoor (555-0410)');
 
 -- ============================================================================
 -- Seed Appointments

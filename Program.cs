@@ -35,7 +35,7 @@ internal static class Program
         string url = server.Start(port);
 
         Console.WriteLine("=================================================================");
-        Console.WriteLine("   Oakridge General Hospital — Hospital Management System (HMS)");
+        Console.WriteLine("   Selihom General Hospital — Hospital Management System (HMS)");
         Console.WriteLine("   Educational Prototype • Fictional Sample Data Only");
         Console.WriteLine("=================================================================");
         Console.WriteLine($"Web Application : {url}");

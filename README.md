@@ -1,4 +1,4 @@
-# Oakridge General Hospital — Hospital Management System (HMS)
+# Selihom General Hospital — Hospital Management System (HMS)
 
 A full-stack C# (.NET 10) and SQLite web application designed as an educational prototype for managing hospital operations: **staff authentication, patients, doctors, departments, appointments, inpatient admissions, billing & payments, and summary reports**.
 
