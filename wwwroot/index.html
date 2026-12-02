@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakridge HMS — Hospital Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast notification container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIN VIEW                                                            -->
+  <!-- ===================================================================== -->
+  <section id="loginView" class="login-screen">
+    <div class="login-shell">
+      <div class="login-brand-panel">
+        <div class="brand-badge">
+          <span class="medical-cross" aria-hidden="true">+</span>
+          <div>
+            <h1>Oakridge General Hospital</h1>
+            <p>Hospital Management System</p>
+          </div>
+        </div>
+
+        <p class="brand-lead">
+          An integrated administrative platform for managing patient registrations,
+          medical staff, hospital departments, appointments, inpatient admissions,
+          billing, and operational reports.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-chip">Patient Records &amp; Search</div>
+          <div class="feature-chip">Doctors &amp; Departments</div>
+          <div class="feature-chip">Appointment Scheduling</div>
+          <div class="feature-chip">Ward Admissions &amp; Discharge</div>
+          <div class="feature-chip">Billing &amp; Payment Tracking</div>
+          <div class="feature-chip">Summary Reports &amp; CSV Export</div>
+        </div>
+
+        <div class="prototype-banner">
+          <strong>Educational Prototype Notice:</strong> All records in this system are
+          100% fictional sample data for academic demonstration only. Do not use for real
+          clinical decisions or actual patient care.
+        </div>
+      </div>
+
+      <div class="login-form-panel">
+        <div class="login-card-header">
+          <h2>Staff Sign In</h2>
+          <p>Enter your authorized hospital staff credentials to continue.</p>
+        </div>
+
+        <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginUsername">Username <span class="req">*</span></label>
+            <input
+              id="loginUsername"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="e.g. admin"
+              required
+            />
+            <span class="field-error" data-error-for="username"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                required
+              />
+              <button type="button" id="togglePasswordBtn" class="btn-ghost-sm" aria-label="Toggle password visibility">
+                Show
+              </button>
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+            Sign In to System
+          </button>
+        </form>
+
+        <div class="demo-credentials-box">
+          <div class="demo-title">Demo Staff Accounts (Click to Fill)</div>
+          <div class="demo-accounts">
+            <button type="button" class="demo-chip" data-user="admin" data-pass="Admin@123">
+              <strong>admin</strong> / Admin@123 <span>(Administrator)</span>
+            </button>
+            <button type="button" class="demo-chip" data-user="reception" data-pass="Staff@123">
+              <strong>reception</strong> / Staff@123 <span>(Receptionist)</span>
+            </button>
+            <button type="button" class="demo-chip" data-user="billing" data-pass="Pay@123">
+              <strong>billing</strong> / Pay@123 <span>(Billing Clerk)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL                                                -->
+  <!-- ===================================================================== -->
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="medical-cross sm" aria-hidden="true">+</span>
+        <div>
+          <div class="sidebar-brand">Oakridge HMS</div>
+          <div class="sidebar-sub">Hospital Operations</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Hospital modules">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">&#9635;</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="patients">
+          <span class="nav-icon">&#9825;</span>
+          <span>Patients</span>
+        </button>
+        <button class="nav-item" data-view="doctors">
+          <span class="nav-icon">&#9764;</span>
+          <span>Doctors</span>
+        </button>
+        <button class="nav-item" data-view="departments">
+          <span class="nav-icon">&#9783;</span>
+          <span>Departments</span>
+        </button>
+        <button class="nav-item" data-view="appointments">
+          <span class="nav-icon">&#9200;</span>
+          <span>Appointments</span>
+        </button>
+        <button class="nav-item" data-view="admissions">
+          <span class="nav-icon">&#9769;</span>
+          <span>Admissions</span>
+        </button>
+        <button class="nav-item" data-view="billing">
+          <span class="nav-icon">&#36;</span>
+          <span>Billing &amp; Payments</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">&#9776;</span>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">HM</div>
+          <div class="user-meta">
+            <div class="user-name" id="currentUserName">Dr. Hannah Mercer</div>
+            <div class="user-role" id="currentUserRole">Administrator</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline-light btn-block">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation">&#9776;</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle" class="page-subtitle">Real-time overview of hospital operations</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="prototype-pill">Educational Prototype &bull; Fictional Sample Data</span>
+          <button type="button" id="topbarPrimaryBtn" class="btn btn-primary">+ Register Patient</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="mainContent">
+        <!-- Dynamic module views rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED MODAL DIALOG                                                   -->
+  <!-- ===================================================================== -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalAlert" class="alert hidden" role="alert"></div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
