@@ -881,7 +881,7 @@
           </div>
           <div class="form-group">
             <label for="dName">Doctor Full Name <span class="req">*</span></label>
-            <input id="dName" name="fullName" value="${esc(doctor?.fullName || "")}" placeholder="e.g. Dr. Jordan Blake" required />
+            <input id="dName" name="fullName" value="${esc(doctor?.fullName || "")}" placeholder="e.g. Dr. Tewodros Assefa" required />
             <span class="field-error" data-error-for="fullName"></span>
           </div>
           <div class="form-group">
@@ -1078,7 +1078,7 @@
           </div>
           <div class="form-group span-2">
             <label for="dpHead">Head of Department</label>
-            <input id="dpHead" name="headDoctorName" value="${esc(dept?.headDoctorName || "")}" placeholder="e.g. Dr. Jordan Blake" />
+            <input id="dpHead" name="headDoctorName" value="${esc(dept?.headDoctorName || "")}" placeholder="e.g. Dr. Tewodros Assefa" />
             <span class="field-error" data-error-for="headDoctorName"></span>
           </div>
           <div class="form-group span-2">

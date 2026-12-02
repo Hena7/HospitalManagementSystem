@@ -124,11 +124,11 @@ public static class HospitalSystemTests
 
             var createdDoc = repo.CreateDoctor(new DoctorInput
             {
-                FullName = "Dr. Maya Sterling",
+                FullName = "Dr. Mahlet Gebre",
                 Specialization = "Dermatologist",
                 DepartmentId = createdDept.DepartmentId,
                 Phone = "555-0290",
-                Email = "m.sterling@selihom-demo.org",
+                Email = "m.gebre@selihom-demo.org",
                 ScheduleDays = "Mon-Fri 09:00-17:00",
                 Status = "Active"
             });
@@ -160,31 +160,31 @@ public static class HospitalSystemTests
 
             var createdPatient = repo.CreatePatient(new PatientInput
             {
-                FullName = "Jordan Mercer",
+                FullName = "Yared Melaku",
                 DateOfBirth = "1992-03-15",
                 Gender = "Male",
                 BloodGroup = "O+",
                 Phone = "555-0888",
-                Email = "jordan.m@example.test",
-                Address = "90 Oak Street, Selihom",
-                EmergencyContact = "Alex Mercer (555-0889)"
+                Email = "yared.m@example.test",
+                Address = "90 Bole Road, Selihom",
+                EmergencyContact = "Fikirte Melaku (555-0889)"
             });
             Check("Patient created & searchable", () =>
-                repo.ListPatients("Jordan Mercer").Any(p => p.PatientId == createdPatient.PatientId));
+                repo.ListPatients("Yared Melaku").Any(p => p.PatientId == createdPatient.PatientId));
 
             var updatedPatient = repo.UpdatePatient(createdPatient.PatientId, new PatientInput
             {
                 PatientCode = createdPatient.PatientCode,
-                FullName = "Jordan A. Mercer",
+                FullName = "Yared T. Melaku",
                 DateOfBirth = "1992-03-15",
                 Gender = "Male",
                 BloodGroup = "O+",
                 Phone = "555-0887",
-                Email = "jordan.m@example.test",
-                Address = "92 Oak Street, Selihom",
-                EmergencyContact = "Alex Mercer (555-0889)"
+                Email = "yared.m@example.test",
+                Address = "92 Bole Road, Selihom",
+                EmergencyContact = "Fikirte Melaku (555-0889)"
             });
-            Check("Patient updated", () => updatedPatient.FullName == "Jordan A. Mercer");
+            Check("Patient updated", () => updatedPatient.FullName == "Yared T. Melaku");
 
             // 5. Appointments & Double-booking conflict
             var createdAppt = repo.CreateAppointment(new AppointmentInput

@@ -36,9 +36,9 @@ A full-stack C# (.NET 10) and SQLite web application designed as an educational 
 
 | Username | Password | Role | Display Name |
 |---|---|---|---|
-| `admin` | `Admin@123` | Administrator | Dr. Hannah Mercer |
-| `reception` | `Staff@123` | Receptionist | Samuel Brooks |
-| `billing` | `Pay@123` | Billing Clerk | Nadia Patel |
+| `admin` | `Admin@123` | Administrator | Dr. Selamawit Tesfaye |
+| `reception` | `Staff@123` | Receptionist | Dawit Gebremariam |
+| `billing` | `Pay@123` | Billing Clerk | Mekdes Alemu |
 
 ---
 

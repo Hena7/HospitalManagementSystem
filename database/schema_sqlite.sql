@@ -130,48 +130,48 @@ CREATE INDEX IF NOT EXISTS idx_billing_patient ON billing(patient_id, status);
 -- Seed Users (Passwords: admin=Admin@123, reception=Staff@123, billing=Pay@123)
 -- ============================================================================
 INSERT OR IGNORE INTO users (user_id, username, password_hash, full_name, role, is_active) VALUES
-(1, 'admin',     'PBKDF2$100000$yWraiRk/FspvGkQ4kBkJ/A==$K7+azT6YSHaD3/hQSwTyri4rfVqB550EaeUTWcQ3cm8=', 'Dr. Hannah Mercer', 'Administrator', 1),
-(2, 'reception', 'PBKDF2$100000$Mm4jz0Z9Y1AJuB/ncluEqQ==$Q+plJkWzerIKTdR4tIrvs4BUvAqwgS58r2JW2deJ+bo=', 'Samuel Brooks',     'Receptionist',  1),
-(3, 'billing',   'PBKDF2$100000$XvHFVjSD0EGvX1xxY9szPQ==$+rINLsSOSfmlFxLbnjoM7+NZSZ+CrKtOtmaoVIwfH5w=', 'Nadia Patel',       'Billing Clerk', 1);
+(1, 'admin',     'PBKDF2$100000$yWraiRk/FspvGkQ4kBkJ/A==$K7+azT6YSHaD3/hQSwTyri4rfVqB550EaeUTWcQ3cm8=', 'Dr. Selamawit Tesfaye', 'Administrator', 1),
+(2, 'reception', 'PBKDF2$100000$Mm4jz0Z9Y1AJuB/ncluEqQ==$Q+plJkWzerIKTdR4tIrvs4BUvAqwgS58r2JW2deJ+bo=', 'Dawit Gebremariam',     'Receptionist',  1),
+(3, 'billing',   'PBKDF2$100000$XvHFVjSD0EGvX1xxY9szPQ==$+rINLsSOSfmlFxLbnjoM7+NZSZ+CrKtOtmaoVIwfH5w=', 'Mekdes Alemu',          'Billing Clerk', 1);
 
 -- ============================================================================
 -- Seed Departments
 -- ============================================================================
 INSERT OR IGNORE INTO departments (department_id, department_code, name, location, phone, head_doctor_name, description) VALUES
-(1, 'DEPT-PED', 'Pediatrics',         'Building A - Floor 2',      '555-0101', 'Dr. Clara Bennett',  'Comprehensive medical care for infants, children, and adolescents.'),
-(2, 'DEPT-SUR', 'Surgery',            'Building B - Floor 3',      '555-0102', 'Dr. Marcus Vance',   'General, minimally invasive, and inpatient surgical procedures.'),
-(3, 'DEPT-LAB', 'Laboratory',         'Building C - Ground Floor', '555-0103', 'Dr. Priya Nair',     'Clinical pathology, hematology, microbiology, and diagnostic lab testing.'),
-(4, 'DEPT-CAR', 'Cardiology',         'Building A - Floor 4',      '555-0104', 'Dr. David Thorne',   'Diagnosis and treatment of cardiovascular conditions and ECG monitoring.'),
-(5, 'DEPT-EMR', 'Emergency Medicine', 'Building B - Ground Floor', '555-0105', 'Dr. Elena Morales',  '24/7 acute care, trauma stabilization, and urgent triage services.'),
-(6, 'DEPT-RAD', 'Radiology',          'Building C - Floor 1',      '555-0106', 'Dr. Kevin Osei',     'Digital X-ray, ultrasound, CT, and MRI diagnostic imaging.');
+(1, 'DEPT-PED', 'Pediatrics',         'Building A - Floor 2',      '555-0101', 'Dr. Tigist Hailu',        'Comprehensive medical care for infants, children, and adolescents.'),
+(2, 'DEPT-SUR', 'Surgery',            'Building B - Floor 3',      '555-0102', 'Dr. Tewodros Assefa',     'General, minimally invasive, and inpatient surgical procedures.'),
+(3, 'DEPT-LAB', 'Laboratory',         'Building C - Ground Floor', '555-0103', 'Dr. Rahel Girmay',        'Clinical pathology, hematology, microbiology, and diagnostic lab testing.'),
+(4, 'DEPT-CAR', 'Cardiology',         'Building A - Floor 4',      '555-0104', 'Dr. Yohannes Tadesse',    'Diagnosis and treatment of cardiovascular conditions and ECG monitoring.'),
+(5, 'DEPT-EMR', 'Emergency Medicine', 'Building B - Ground Floor', '555-0105', 'Dr. Kidist Mekonnen',     '24/7 acute care, trauma stabilization, and urgent triage services.'),
+(6, 'DEPT-RAD', 'Radiology',          'Building C - Floor 1',      '555-0106', 'Dr. Abrham Gebremedhin',  'Digital X-ray, ultrasound, CT, and MRI diagnostic imaging.');
 
 -- ============================================================================
 -- Seed Doctors
 -- ============================================================================
 INSERT OR IGNORE INTO doctors (doctor_id, doctor_code, full_name, specialization, department_id, phone, email, schedule_days, status) VALUES
-(1, 'DOC-1001', 'Dr. Clara Bennett',  'Pediatrician',            1, '555-0201', 'c.bennett@selihom-demo.org', 'Mon-Fri 08:30-16:30', 'Active'),
-(2, 'DOC-1002', 'Dr. Liam Foster',    'Pediatric Pulmonologist', 1, '555-0202', 'l.foster@selihom-demo.org',  'Tue-Sat 09:00-17:00', 'Active'),
-(3, 'DOC-1003', 'Dr. Marcus Vance',   'General Surgeon',         2, '555-0203', 'm.vance@selihom-demo.org',   'Mon-Fri 07:30-15:30', 'Active'),
-(4, 'DOC-1004', 'Dr. Priya Nair',     'Clinical Pathologist',    3, '555-0204', 'p.nair@selihom-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
-(5, 'DOC-1005', 'Dr. David Thorne',   'Cardiologist',            4, '555-0205', 'd.thorne@selihom-demo.org',  'Mon-Thu 09:00-17:30', 'Active'),
-(6, 'DOC-1006', 'Dr. Elena Morales',  'Emergency Physician',     5, '555-0206', 'e.morales@selihom-demo.org', 'Rotating 12h Shifts', 'Active'),
-(7, 'DOC-1007', 'Dr. Kevin Osei',     'Diagnostic Radiologist',  6, '555-0207', 'k.osei@selihom-demo.org',    'Mon-Fri 08:00-16:00', 'Active'),
-(8, 'DOC-1008', 'Dr. Sophia Lind',    'Orthopedic Surgeon',      2, '555-0208', 's.lind@selihom-demo.org',    'Wed-Sun 08:30-16:30', 'On Leave');
+(1, 'DOC-1001', 'Dr. Tigist Hailu',       'Pediatrician',            1, '555-0201', 't.hailu@selihom-demo.org',       'Mon-Fri 08:30-16:30', 'Active'),
+(2, 'DOC-1002', 'Dr. Berhane Kahsay',     'Pediatric Pulmonologist', 1, '555-0202', 'b.kahsay@selihom-demo.org',      'Tue-Sat 09:00-17:00', 'Active'),
+(3, 'DOC-1003', 'Dr. Tewodros Assefa',    'General Surgeon',         2, '555-0203', 't.assefa@selihom-demo.org',      'Mon-Fri 07:30-15:30', 'Active'),
+(4, 'DOC-1004', 'Dr. Rahel Girmay',       'Clinical Pathologist',    3, '555-0204', 'r.girmay@selihom-demo.org',      'Mon-Fri 08:00-16:00', 'Active'),
+(5, 'DOC-1005', 'Dr. Yohannes Tadesse',   'Cardiologist',            4, '555-0205', 'y.tadesse@selihom-demo.org',     'Mon-Thu 09:00-17:30', 'Active'),
+(6, 'DOC-1006', 'Dr. Kidist Mekonnen',    'Emergency Physician',     5, '555-0206', 'k.mekonnen@selihom-demo.org',    'Rotating 12h Shifts', 'Active'),
+(7, 'DOC-1007', 'Dr. Abrham Gebremedhin', 'Diagnostic Radiologist',  6, '555-0207', 'a.gebremedhin@selihom-demo.org', 'Mon-Fri 08:00-16:00', 'Active'),
+(8, 'DOC-1008', 'Dr. Bethlehem Kebede',   'Orthopedic Surgeon',      2, '555-0208', 'b.kebede@selihom-demo.org',      'Wed-Sun 08:30-16:30', 'On Leave');
 
 -- ============================================================================
 -- Seed Patients (Fictional Sample Records Only)
 -- ============================================================================
 INSERT OR IGNORE INTO patients (patient_id, patient_code, full_name, date_of_birth, gender, blood_group, phone, email, address, emergency_contact) VALUES
-(1,  'PAT-1001', 'Oliver Carter',    '1988-04-12', 'Male',   'O+',  '555-0301', 'oliver.carter@example.test',  '142 Maple Street, Selihom',     'Grace Carter (555-0401)'),
-(2,  'PAT-1002', 'Maya Lin',         '1995-09-23', 'Female', 'A+',  '555-0302', 'maya.lin@example.test',       '78 Cedar Avenue, Selihom',      'Daniel Lin (555-0402)'),
-(3,  'PAT-1003', 'Noah Alvarez',     '2018-02-14', 'Male',   'B+',  '555-0303', 'alvarez.family@example.test', '210 Birch Lane, Selihom',       'Sofia Alvarez (555-0403)'),
-(4,  'PAT-1004', 'Amara Mensah',     '1974-11-05', 'Female', 'AB+', '555-0304', 'amara.mensah@example.test',   '19 Elm Court, Selihom',         'Kwame Mensah (555-0404)'),
-(5,  'PAT-1005', 'Ethan Kowalski',   '1963-06-30', 'Male',   'A-',  '555-0305', 'ethan.k@example.test',        '505 Pinecrest Blvd, Selihom',   'Marta Kowalski (555-0405)'),
-(6,  'PAT-1006', 'Chloe Beaumont',   '2014-07-19', 'Female', 'O-',  '555-0306', 'beaumont.home@example.test',  '88 Willow Way, Selihom',        'Luc Beaumont (555-0406)'),
-(7,  'PAT-1007', 'Tariq Hassan',     '1991-01-28', 'Male',   'B-',  '555-0307', 'tariq.hassan@example.test',   '331 Sycamore Rd, Selihom',      'Layla Hassan (555-0407)'),
-(8,  'PAT-1008', 'Hannah OConnor',   '1982-12-09', 'Female', 'O+',  '555-0308', 'hannah.oc@example.test',      '64 Riverbend Dr, Selihom',      'Sean OConnor (555-0408)'),
-(9,  'PAT-1009', 'Lucas Takahashi',  '2003-03-17', 'Male',   'AB-', '555-0309', 'lucas.t@example.test',        '912 Summit Terrace, Selihom',   'Kenji Takahashi (555-0409)'),
-(10, 'PAT-1010', 'Zara Al-Mansoor',  '1979-08-03', 'Female', 'A+',  '555-0310', 'zara.m@example.test',         '47 Meadowbrook Pl, Selihom',    'Omar Al-Mansoor (555-0410)');
+(1,  'PAT-1001', 'Amanuel Desta',    '1988-04-12', 'Male',   'O+',  '555-0301', 'amanuel.desta@example.test',   '142 Maple Street, Selihom',     'Genet Desta (555-0401)'),
+(2,  'PAT-1002', 'Hiwot Tsegaye',    '1995-09-23', 'Female', 'A+',  '555-0302', 'hiwot.tsegaye@example.test',   '78 Cedar Avenue, Selihom',      'Mulugeta Tsegaye (555-0402)'),
+(3,  'PAT-1003', 'Biniam Haile',     '2018-02-14', 'Male',   'B+',  '555-0303', 'haile.family@example.test',    '210 Birch Lane, Selihom',       'Tsion Haile (555-0403)'),
+(4,  'PAT-1004', 'Meron Worku',      '1974-11-05', 'Female', 'AB+', '555-0304', 'meron.worku@example.test',     '19 Elm Court, Selihom',         'Girma Worku (555-0404)'),
+(5,  'PAT-1005', 'Getachew Bekele',  '1963-06-30', 'Male',   'A-',  '555-0305', 'getachew.b@example.test',      '505 Pinecrest Blvd, Selihom',   'Almaz Bekele (555-0405)'),
+(6,  'PAT-1006', 'Saron Kiros',      '2014-07-19', 'Female', 'O-',  '555-0306', 'kiros.home@example.test',      '88 Willow Way, Selihom',        'Haftom Kiros (555-0406)'),
+(7,  'PAT-1007', 'Natnael Solomon',  '1991-01-28', 'Male',   'B-',  '555-0307', 'natnael.solomon@example.test', '331 Sycamore Rd, Selihom',      'Freweyni Solomon (555-0407)'),
+(8,  'PAT-1008', 'Eyerusalem Abebe', '1982-12-09', 'Female', 'O+',  '555-0308', 'eyerusalem.a@example.test',    '64 Riverbend Dr, Selihom',      'Sisay Abebe (555-0408)'),
+(9,  'PAT-1009', 'Robel Negash',     '2003-03-17', 'Male',   'AB-', '555-0309', 'robel.n@example.test',         '912 Summit Terrace, Selihom',   'Tesfay Negash (555-0409)'),
+(10, 'PAT-1010', 'Semhar Berhe',     '1979-08-03', 'Female', 'A+',  '555-0310', 'semhar.b@example.test',        '47 Meadowbrook Pl, Selihom',    'Araya Berhe (555-0410)');
 
 -- ============================================================================
 -- Seed Appointments
@@ -210,8 +210,8 @@ INSERT OR IGNORE INTO billing (bill_id, invoice_number, patient_id, appointment_
 (7, 'INV-5007', 2, 3,    NULL, 'Laboratory Blood Panel Pre-Booking',        185.00,    0.00, NULL,         'Pending',       'Unpaid',  'Due on appointment check-in.');
 
 INSERT OR IGNORE INTO payment_transactions (payment_id, bill_id, amount, payment_date, payment_method, reference_note, recorded_by) VALUES
-(1, 1, 2450.00, '2026-11-24', 'Insurance',     'Claim #INS-88412',  'Nadia Patel'),
-(2, 2,  140.00, '2026-12-01', 'Card',          'POS Terminal #02',  'Samuel Brooks'),
-(3, 3,  900.00, '2026-11-29', 'Card',          'Admission deposit', 'Nadia Patel'),
-(4, 4, 1500.00, '2026-11-30', 'Bank Transfer', 'Ref #TRF-90211',    'Nadia Patel'),
-(5, 5,  620.00, '2026-11-19', 'Cash',          'Receipt #CSH-109',  'Nadia Patel');
+(1, 1, 2450.00, '2026-11-24', 'Insurance',     'Claim #INS-88412',  'Mekdes Alemu'),
+(2, 2,  140.00, '2026-12-01', 'Card',          'POS Terminal #02',  'Dawit Gebremariam'),
+(3, 3,  900.00, '2026-11-29', 'Card',          'Admission deposit', 'Mekdes Alemu'),
+(4, 4, 1500.00, '2026-11-30', 'Bank Transfer', 'Ref #TRF-90211',    'Mekdes Alemu'),
+(5, 5,  620.00, '2026-11-19', 'Cash',          'Receipt #CSH-109',  'Mekdes Alemu');

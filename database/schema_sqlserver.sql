@@ -129,15 +129,15 @@ CREATE TABLE dbo.payment_transactions (
 GO
 
 INSERT INTO dbo.users (username, password_hash, full_name, role, is_active) VALUES
-('admin',     'PBKDF2$100000$yWraiRk/FspvGkQ4kBkJ/A==$K7+azT6YSHaD3/hQSwTyri4rfVqB550EaeUTWcQ3cm8=', 'Dr. Hannah Mercer', 'Administrator', 1),
-('reception', 'PBKDF2$100000$Mm4jz0Z9Y1AJuB/ncluEqQ==$Q+plJkWzerIKTdR4tIrvs4BUvAqwgS58r2JW2deJ+bo=', 'Samuel Brooks',     'Receptionist',  1),
-('billing',   'PBKDF2$100000$XvHFVjSD0EGvX1xxY9szPQ==$+rINLsSOSfmlFxLbnjoM7+NZSZ+CrKtOtmaoVIwfH5w=', 'Nadia Patel',       'Billing Clerk', 1);
+('admin',     'PBKDF2$100000$yWraiRk/FspvGkQ4kBkJ/A==$K7+azT6YSHaD3/hQSwTyri4rfVqB550EaeUTWcQ3cm8=', 'Dr. Selamawit Tesfaye', 'Administrator', 1),
+('reception', 'PBKDF2$100000$Mm4jz0Z9Y1AJuB/ncluEqQ==$Q+plJkWzerIKTdR4tIrvs4BUvAqwgS58r2JW2deJ+bo=', 'Dawit Gebremariam',     'Receptionist',  1),
+('billing',   'PBKDF2$100000$XvHFVjSD0EGvX1xxY9szPQ==$+rINLsSOSfmlFxLbnjoM7+NZSZ+CrKtOtmaoVIwfH5w=', 'Mekdes Alemu',          'Billing Clerk', 1);
 
 INSERT INTO dbo.departments (department_code, name, location, phone, head_doctor_name, description) VALUES
-('DEPT-PED', 'Pediatrics',         'Building A - Floor 2',      '555-0101', 'Dr. Clara Bennett', 'Comprehensive medical care for infants, children, and adolescents.'),
-('DEPT-SUR', 'Surgery',            'Building B - Floor 3',      '555-0102', 'Dr. Marcus Vance',  'General, minimally invasive, and inpatient surgical procedures.'),
-('DEPT-LAB', 'Laboratory',         'Building C - Ground Floor', '555-0103', 'Dr. Priya Nair',    'Clinical pathology, hematology, microbiology, and diagnostic lab testing.'),
-('DEPT-CAR', 'Cardiology',         'Building A - Floor 4',      '555-0104', 'Dr. David Thorne',  'Diagnosis and treatment of cardiovascular conditions and ECG monitoring.'),
-('DEPT-EMR', 'Emergency Medicine', 'Building B - Ground Floor', '555-0105', 'Dr. Elena Morales', '24/7 acute care, trauma stabilization, and urgent triage services.'),
-('DEPT-RAD', 'Radiology',          'Building C - Floor 1',      '555-0106', 'Dr. Kevin Osei',    'Digital X-ray, ultrasound, CT, and MRI diagnostic imaging.');
+('DEPT-PED', 'Pediatrics',         'Building A - Floor 2',      '555-0101', 'Dr. Tigist Hailu',       'Comprehensive medical care for infants, children, and adolescents.'),
+('DEPT-SUR', 'Surgery',            'Building B - Floor 3',      '555-0102', 'Dr. Tewodros Assefa',    'General, minimally invasive, and inpatient surgical procedures.'),
+('DEPT-LAB', 'Laboratory',         'Building C - Ground Floor', '555-0103', 'Dr. Rahel Girmay',       'Clinical pathology, hematology, microbiology, and diagnostic lab testing.'),
+('DEPT-CAR', 'Cardiology',         'Building A - Floor 4',      '555-0104', 'Dr. Yohannes Tadesse',   'Diagnosis and treatment of cardiovascular conditions and ECG monitoring.'),
+('DEPT-EMR', 'Emergency Medicine', 'Building B - Ground Floor', '555-0105', 'Dr. Kidist Mekonnen',    '24/7 acute care, trauma stabilization, and urgent triage services.'),
+('DEPT-RAD', 'Radiology',          'Building C - Floor 1',      '555-0106', 'Dr. Abrham Gebremedhin', 'Digital X-ray, ultrasound, CT, and MRI diagnostic imaging.');
 GO
